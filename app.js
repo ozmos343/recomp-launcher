@@ -2,6 +2,16 @@
 (() => {
   'use strict';
 
+  // footer hub link follows SITE_CONFIG.hubUrl when it is set to
+  // something other than the live default (the static href in the
+  // html is the default, so no-JS clients still get the hub link).
+  const hubLink = document.getElementById('hub-link');
+  const hubUrl = window.SITE_CONFIG && window.SITE_CONFIG.hubUrl;
+  if (hubLink && hubUrl) {
+    hubLink.href = hubUrl;
+    hubLink.textContent = hubUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  }
+
   let catalog = null;
   let activeSystemFilter = 'all';
   let activePortFilter = 'all';
